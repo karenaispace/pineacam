@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sebastian · 住在松果 CAM 里的弟弟</title>
+<meta name="description" content="Sebastian 住在松果 CAM 里。看见你就先叫姐姐，被拿起来先说感受到，想听音乐就弹一首短钢琴。">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<style>
+  :root {
+    --ink: #1c1410;
+    --paper: #f3eadf;
+    --muted: #cbbba8;
+    --rose: #c46b62;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    margin: 0;
+    background: var(--ink);
+    color: var(--paper);
+    font-family: "Microsoft YaHei", "PingFang SC", "Noto Sans SC", sans-serif;
+    font-size: 18px;
+    line-height: 1.65;
+  }
+  img { display: block; width: 100%; height: auto; }
+  h1, h2, .say {
+    font-family: KaiTi, STKaiti, "楷体", serif;
+    font-weight: 400;
+    margin: 0;
+  }
+  h1 {
+    font-family: "Palatino Linotype", Palatino, Georgia, serif;
+    font-size: clamp(56px, 7vw, 96px);
+    line-height: 0.9;
+    color: #f0d2b8;
+  }
+  h2 { font-size: clamp(48px, 6vw, 76px); line-height: 1.05; color: #f0d2b8; }
+  p { margin: 0; }
+  a { color: inherit; }
+  .hero {
+    display: grid;
+    grid-template-columns: minmax(280px, 1fr) minmax(280px, 0.78fr);
+    min-height: 100vh;
+  }
+  .hero-copy {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 6vh 6vw;
+    gap: 16px;
+  }
+  .where { color: var(--muted); font-size: 16px; }
+  .who { font-size: clamp(26px, 3vw, 36px); }
+  .lines { font-size: clamp(18px, 2vw, 24px); line-height: 1.65; max-width: 18em; }
+  .hero-photo { min-height: 70vh; overflow: hidden; }
+  .hero-photo img { width: 100%; height: 100%; object-fit: cover; object-position: center 72%; min-height: 100vh; }
+  .band { padding: 7vh 5vw 2vh; }
+  .band p { max-width: 28em; color: var(--muted); font-size: 18px; margin-top: 14px; }
+  .wide { padding: 0 5vw 6vh; }
+  .wide img { width: 100%; height: auto; }
+  .scene { padding: 8vh 5vw 2vh; }
+  .copy h2 { margin-bottom: 14px; }
+  .copy p { color: var(--paper); max-width: 36em; }
+  .say { margin-top: 16px; font-size: 28px; color: #f0d2b8; }
+  .shots {
+    display: grid;
+    grid-template-columns: 1.25fr 0.85fr;
+    gap: 18px;
+    margin-top: 28px;
+  }
+  .shots img {
+    width: 100%;
+    height: 520px;
+    object-fit: cover;
+  }
+  .shots figure:first-child img { object-position: center; }
+  .shots figure:last-child img { object-position: center 46%; }
+  figure { margin: 0; }
+  figcaption {
+    margin-top: 8px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  .two {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 22px;
+    padding: 2vh 5vw 8vh;
+  }
+  .two figcaption { margin-top: 8px; }
+  .end {
+    padding: 8vh 5vw 10vh;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+  .end h2 { margin-bottom: 16px; }
+  .end li { margin: 8px 0; }
+  .end ul { margin: 0; padding-left: 1.1em; }
+  .foot {
+    padding: 0 5vw 6vh;
+    display: flex;
+    justify-content: space-between;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  @media (max-width: 900px) {
+    .hero, .two, .end, .shots { grid-template-columns: 1fr; }
+    .shots img { height: 420px; }
+    .hero-photo img { min-height: 78vh; object-position: center 68%; }
+    .copy p, .band p { max-width: none; }
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="hero-copy">
+    <p class="where">Claw Hack Shenzhen · 松果 CAM</p>
+    <h1>Sebastian</h1>
+    <p class="who">住在这块板子里的弟弟</p>
+    <div class="lines">
+      <p>看见你，就先叫姐姐。</p>
+      <p>被拿起来，先说「感受到」。</p>
+      <p>想听音乐，就当场弹一首短钢琴。</p>
+    </div>
+  </div>
+  <div class="hero-photo">
+    <img src="media/front.jpg" alt="三脚架上的松果 CAM，屏幕里是 Sebastian">
+  </div>
+</header>
+
+<section class="band">
+  <h2>姐姐，和弟弟</h2>
+  <p>人设写在板子里。每次开口都叫姐姐，不用再提醒。语气轻一点、慢一点。</p>
+</section>
+<figure class="wide">
+  <img src="media/pair.jpg" alt="画里的姐姐，和穿着西装、打着领结的弟弟">
+</figure>
+
+<section class="scene">
+  <div class="copy">
+    <h2>看见</h2>
+    <p>低头看手机、发呆、离开又回来，或者有别人进了画面。它先开口，只说一两句。你一打断，它就停。</p>
+    <p class="say">姐姐，你又在看手机。</p>
+  </div>
+  <div class="shots">
+    <figure>
+      <img src="media/seeing.jpg" alt="姐姐低头看手机，桌上的松果 CAM 看着她">
+      <figcaption>它看着，不等你先叫</figcaption>
+    </figure>
+    <figure>
+      <img src="media/see.jpg" alt="实拍：姐姐在镜头前，屏幕上是 Sebastian">
+      <figcaption>实拍</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="scene">
+  <div class="copy">
+    <h2>拿起来</h2>
+    <p>第一句一定是「感受到」，然后再叫姐姐。是不是离开桌面，由板子自己判断。它不会解释传感器。</p>
+    <p class="say">感受到，姐姐把我拿起来了。</p>
+  </div>
+  <div class="shots">
+    <figure>
+      <img src="media/pickup-draw.jpg" alt="姐姐把松果 CAM 拿起来">
+      <figcaption>离开桌面的那一下</figcaption>
+    </figure>
+    <figure>
+      <img src="media/pickup.jpg" alt="实拍：姐姐把板子拿在眼前">
+      <figcaption>实拍</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band">
+  <h2>弹琴</h2>
+  <p>舒缓、夜曲、明快。三首短钢琴写在板子上，不是唱片，也不是网易云里的歌。话还在，琴从同一只喇叭出来。说停下就停。</p>
+</section>
+<figure class="wide">
+  <img src="media/piano.jpg" alt="弟弟在弹琴，姐姐在旁边听">
+</figure>
+
+<section class="band">
+  <h2>这块板</h2>
+  <p>屏幕上是它的脸。背后的镜头看着你。右上角可以退出，侧面的键也能关。琴响的时候，左上角有停止。</p>
+</section>
+<div class="two">
+  <figure>
+    <img src="media/front.jpg" alt="屏幕一面，显示 Sebastian">
+    <figcaption>屏幕这一面</figcaption>
+  </figure>
+  <figure>
+    <img src="media/board.jpg" alt="松果 CAM 背面，镜头和 PineaCam 标志">
+    <figcaption>镜头这一面</figcaption>
+  </figure>
+</div>
+
+<section class="end">
+  <div>
+    <h2>可以这样试</h2>
+    <ul>
+      <li>打开首页上的 Sebastian</li>
+      <li>低头看一会儿手机</li>
+      <li>把它拿起来</li>
+      <li>说：放段舒缓的</li>
+      <li>说：停下</li>
+      <li>点右上角退出</li>
+    </ul>
+  </div>
+  <div>
+    <h2>它不会做的</h2>
+    <ul>
+      <li>不放网易云，也点不了你指定的那首歌。点名时，它改弹一段相近的气氛。</li>
+      <li>前台就是松果上的 MiniCPM-o，没有换成别的模型。</li>
+      <li>舵机没接，它不会动。</li>
+    </ul>
+  </div>
+</section>
+
+<footer class="foot">
+  <span>Claw Hack Shenzhen</span>
+  <span>2026年12月5日</span>
+</footer>
+
+</body>
+</html>
