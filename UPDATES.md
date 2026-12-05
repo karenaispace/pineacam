@@ -1,3 +1,9 @@
+## 2026-12-05 网页存成 PDF
+
+- 需求：点开 site 里的 HTML 是源码，还出现过 404。要一份能直接预览的 PDF，放进 GitHub 对应目录。
+- 方案：用本地页面印出带图的 PDF，放在 `site/sebastian.pdf`。GitHub 打开这个文件就是预览，不是代码。
+- 关键改动：`site/sebastian.pdf`，`README.md` 里的入口。
+
 ## 2026-12-05 仓库首页能看见图片
 
 - 需求：用 GitHub 的网址打开时没有图片，本地文件是有的。

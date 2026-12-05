@@ -1,5 +1,9 @@
 # Sebastian
 
+网页文件在 GitHub 里只会显示代码。要看排好的这一页，打开 PDF：
+
+[Sebastian.pdf](site/sebastian.pdf)
+
 住在松果 CAM 里的弟弟。看见你，就先叫姐姐。被拿起来，先说「感受到」。想听音乐，就当场弹一首短钢琴。
 
 ![三脚架上的松果 CAM，屏幕里是 Sebastian](site/media/front.jpg)
