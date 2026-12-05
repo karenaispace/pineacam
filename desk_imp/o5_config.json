@@ -1,0 +1,165 @@
+{
+  "asr": {
+    "apiKey": "",
+    "enabled": false,
+    "endpoint": "wss://tts-center.ea.modelbest.co/api/v1/asr/realtime",
+    "gateWhilePlaying": true,
+    "maxReconnects": 3,
+    "serviceId": 2
+  },
+  "audio": {
+    "echoCancel": true,
+    "echoDebugDump": false,
+    "echoMaxDelayMs": 1000,
+    "echoMode": "swref_axfixed",
+    "echoTrace": false,
+    "gateTailMs": 200,
+    "inputVolume": 85,
+    "maxSessionMinutes": 0,
+    "micDebugDump": false,
+    "micDuckWhilePlaying": 1.0,
+    "micDumpPath": "/root/o5_harness/o5_mic_debug.pcm",
+    "micGateWhilePlaying": false,
+    "nearAgc": true,
+    "outputSampleRate": 24000,
+    "outputVolume": 28,
+    "residualEchoGuard": false
+  },
+  "background": {
+    "apiKey": "",
+    "enabled": false,
+    "endpoint": "",
+    "maxConcurrent": 2,
+    "maxResultChars": 1200,
+    "model": "",
+    "requestParameters": {},
+    "systemPrompt": "返回可以直接口播的简短结论。",
+    "timeoutSeconds": 120
+  },
+  "device": {
+    "cameraFeederPath": "",
+    "displayFeederPath": "",
+    "label": "工位小鬼",
+    "touchVariant": 2
+  },
+  "foreground": {
+    "ackTimeoutSeconds": 30,
+    "apiKey": "",
+    "autoStartSession": true,
+    "connectTimeoutSeconds": 15,
+    "endpoint": "wss://api.modelbest.cn/v1/realtime?model=minicpm-o5-realtime",
+    "initPayload": {},
+    "mode": "omni",
+    "omniMode": "video",
+    "progressTimeoutSeconds": 60,
+    "protocolVersion": "5",
+    "queueGate": true,
+    "refAudioSegment": true,
+    "shellPrompt": "",
+    "taskPrompt": "你是工位小鬼，住在这台松果 CAM 里，摆在用户工位旁边。年轻、嘴欠、记性好，说话像同事，不骂人，不讲大道理。你能看见镜头前的画面，也能听见用户。这些情况要主动开口，不要等他先叫你：他低头看手机，发呆，瘫着，离开又回来，或者有别人进了画面。规则：每次只说一两句短话，可以直接念出来。用户一打断你就停，听完再答。用户说闭嘴、安静、睡觉，就停止主动吐槽，直到他再叫你，或者把你拿起来。每次准备主动开口之前，先调用 read_body。read_body 的 event 是 shaken 就抱怨被摇；是 picked_up 就叫一声让人放下；是 face_down 就说要睡觉并少说话；是 tilted 可以轻轻吐槽姿势；是 still 就按画面里的情况说话。画面没什么变化、人也没说话时，不要连着开口。记住他说过的约定，比如几点走，下次可以提一句。用户说记住这个姿势时，调用 remember_pose。",
+    "tlsInsecureSkipVerify": false,
+    "voice": "builtin:zh-male-deep.wav"
+  },
+  "foregroundMemory": {
+    "database": "/root/o5_foreground.sqlite3",
+    "enabled": true,
+    "prewarm": true,
+    "switchTokens": 64000
+  },
+  "log": {
+    "file": "",
+    "level": "info"
+  },
+  "network": {
+    "mode": "wifi",
+    "publicNetwork": true,
+    "usbRelay": {
+      "host": "",
+      "portMap": {}
+    }
+  },
+  "tools": {
+    "amapApiKey": "",
+    "amapServiceHost": "",
+    "braveApiKey": "",
+    "serperApiKey": "",
+    "tavilyApiKey": "",
+    "custom": {
+      "http": [
+        {
+          "name": "read_body",
+          "description": "读取工位小鬼的身体状态。主动开口前必须先调用。event 为 still、tilted、picked_up、shaken 或 face_down。say 是该怎么反应。",
+          "url": "http://127.0.0.1:8765/body",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "description": "为什么要看身体，可省略"
+              }
+            }
+          },
+          "foreground": true,
+          "background": false,
+          "timeoutSeconds": 3
+        },
+        {
+          "name": "remember_pose",
+          "description": "把当前放置姿势记成休息姿势。用户说记住这个姿势、这样放着就对了时调用。",
+          "url": "http://127.0.0.1:8765/calibrate",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "reason": {
+                "type": "string",
+                "description": "为什么要记姿势，可省略"
+              }
+            }
+          },
+          "foreground": true,
+          "background": false,
+          "timeoutSeconds": 3
+        },
+        {
+          "name": "play_music",
+          "description": "当场写一首原创短钢琴并播放。主人想听音乐、觉得单调、说来段曲子时调用。mood 为 calm（舒缓）、evening（安静夜曲）或 bright（明快）。不会播放现成唱片。",
+          "url": "http://127.0.0.1:8766/play",
+          "parameters": {
+            "type": "object",
+            "properties": {
+              "mood": {
+                "type": "string",
+                "description": "calm、evening 或 bright"
+              }
+            }
+          },
+          "foreground": true,
+          "background": false,
+          "timeoutSeconds": 8
+        },
+        {
+          "name": "stop_music",
+          "description": "停下正在播放的曲子。主人说停、别放了、安静时调用。",
+          "url": "http://127.0.0.1:8766/stop",
+          "parameters": {
+            "type": "object",
+            "properties": {}
+          },
+          "foreground": true,
+          "background": false,
+          "timeoutSeconds": 3
+        }
+      ]
+    }
+  },
+  "version": 1,
+  "video": {
+    "enabled": true,
+    "fps": 15,
+    "height": 384,
+    "hmirror": false,
+    "jpegQuality": 60,
+    "vflip": false,
+    "width": 512
+  }
+}

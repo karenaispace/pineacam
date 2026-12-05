@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+.env
+*.pem
+private_key
+app_id
+wifi.pass
+wifi.ssid

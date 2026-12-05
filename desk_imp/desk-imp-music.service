@@ -1,0 +1,13 @@
+[Unit]
+Description=Desk imp music player
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/root/desk_imp
+ExecStart=/usr/bin/python3 /root/desk_imp/music_server.py
+Restart=always
+RestartSec=2
+
+[Install]
+WantedBy=multi-user.target
